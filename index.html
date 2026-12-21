@@ -36,6 +36,170 @@ const LINKS = {
    ===================================================================== */
 const PROJECTS = [
   {
+    id: "blend-in",
+    featured: true,
+    category: "Game Design",
+    title: "Blend In",
+    tagline: "A 2–4 player local hide-and-seek heist in Unity: one guard, a crowd of AI guests, and thieves hiding among them.",
+    cover: { file: "blendin-1.mp4", caption: "A live round: the guard’s spotlight searches the crowd while hidden thieves steal paintings." },
+    facts: [
+      ["Role", "Design lead, producer and programmer"],
+      ["Team", "4 people"],
+      ["Timeline", "November to December 2026 (5 weeks)"],
+      ["Tools", "Unity, C#, GitHub"]
+    ],
+    links: [],
+    steps: [
+      {
+        title: "Pitch a guard against a crowd",
+        text: [
+          "One player is the guard. Everyone else is a thief who looks exactly like the AI guests wandering the gallery. Thieves have to steal paintings and escape without acting suspicious, and the guard has to spot who is moving with purpose.",
+          "I pitched the idea to the class in about a minute and it was picked as a final project, so I led a team of four from pitch to final build in about five weeks."
+        ]
+      },
+      {
+        title: "Lead the team, then fill the gaps",
+        text: [
+          "I was the design lead and producer: I set the vision, split the work and ran the GitHub repo. Teammates built the player movement, the round manager, the crowd AI and all of the hand-drawn art.",
+          "As the deadlines got closer, I took over the level, game flow and menus, controller joining, the guard’s tools, stealing, exits, the heist rules and the HUD, and integrated everyone’s code into one build."
+        ],
+        images: [
+          { file: "blendin-2.png", caption: "The join screen: each player presses A on their own controller to join as Player 1–4, and the How to Play screen that follows names the guard." }
+        ]
+      },
+      {
+        title: "Make every accusation a risk",
+        text: [
+          "The guard moves a spotlight with the left stick and presses A to accuse. A yellow outline shows exactly who will be accused, so a miss is the guard’s choice, not the controls.",
+          "Accusing a thief removes them from the round. Accusing a guest costs one of only 3 accusations and briefly freezes the guard, with the outline turning red. Random guessing burns accusations and gives thieves time, so the guard has to watch the crowd."
+        ],
+        tech: [
+          "Round length: 2 minutes 30 seconds, with the timer flashing red under 30 seconds.",
+          "Gallery: 6 paintings and 2 exits, for 1 guard and up to 3 thieves.",
+          "Art needed to unlock the exits scales with the team: 3 paintings for 1 thief, 4 for 2 and 5 for 3.",
+          "The guard wins by catching every thief. Thieves win by escaping with the art, when the guard runs out of accusations, or when the timer runs out."
+        ],
+        techLabel: "The rules in numbers",
+        images: [
+          { file: "blendin-3.png", caption: "The guard’s spotlight closes in on a thief, and the yellow outline shows exactly who an A press will accuse." }
+        ]
+      },
+      {
+        title: "Design the heist",
+        text: [
+          "A thief steals by standing next to a painting and holding A for 2 seconds. Letting go resets the steal, so stealing in the open is a gamble.",
+          "Once the thieves have stolen enough art (3, 4 or 5 paintings, depending on how many thieves are playing), both exits pulse and change to ESCAPE!, and the HUD flashes a warning. A thief who walks into an exit wins, and the win screen says why the round ended and who guards next."
+        ]
+      },
+      {
+        title: "Playtest with the class",
+        text: [
+          "On December 7 I ran a playtest with 5 groups and a survey that got 13 responses. Players rated fun 4.6 out of 5, but rules clarity only 3.8 and guard fairness 2.7, and 9 of the 13 mentioned trouble stealing."
+        ],
+        tech: [
+          "Stealing: players had to stand in exactly the right spot, the pedestal kept them too far from the art, and 3 seconds felt too long.",
+          "Feedback: rumble was the only sign a steal was happening, and Mac controllers can’t rumble.",
+          "Exits: players weren’t sure where to go or when escaping was allowed."
+        ],
+        techLabel: "What testers found"
+      },
+      {
+        title: "Fix it and test again",
+        text: [
+          "The steal zone now surrounds the painting so thieves can steal from any side, the pedestal collider is tighter, and the steal time dropped from 3 to 2 seconds. The painting shakes and fades as visual feedback on every platform.",
+          "Exits got labeled EXIT signs that pulse and switch to ESCAPE!, alongside the HUD alert. I also added the accusation outline, made running out of accusations end the round, enlarged and outlined the HUD, and locked the game to 16:9.",
+          "A second playtest on December 9 ran 6 rounds, with thieves winning 4 to 2."
+        ],
+        images: [
+          { file: "blendin-4.png", caption: "Once enough art is stolen, both exits turn to ESCAPE! and the HUD tells thieves to get to an exit." }
+        ]
+      }
+    ],
+    next: [
+      "Raise guard fairness, the lowest score in playtest 1, by tuning accusations and the crowd.",
+      "Playtest the final build with more groups of four.",
+      "Publish the Mac and Windows builds on itch.io."
+    ]
+  },
+  {
+    id: "wildwood-warden",
+    featured: true,
+    category: "Game Design",
+    title: "Wildwood Warden",
+    tagline: "A top-down Game Boy Advance adventure in C where one staff swaps the world between summer and winter.",
+    cover: { file: "wildwood-1.mp4", caption: "Exploring the dark cave: the light follows Fern while the Season Staff melts snow and grows vine bridges." },
+    facts: [
+      ["Role", "Solo designer and programmer"],
+      ["Timeline", "October to December 2026"],
+      ["Tools", "C, Game Boy Advance (Mode 0), DMA, interrupts"],
+      ["Context", "Media Device Architecture, Georgia Tech"]
+    ],
+    links: [],
+    steps: [
+      {
+        title: "One tool, every puzzle",
+        text: [
+          "You play Fern, a warden trying to reach and defeat the Hollow King, who froze the Wildwood. Fern’s Season Staff swaps the summer and winter versions of the tiles in a 3x3 box, and that one mechanic drives every puzzle and the boss fight."
+        ],
+        tech: [
+          "Water freezes into ice you can walk on, but you slide until something stops you.",
+          "Snow piles melt into dirt paths.",
+          "Pits grow into vine bridges in summer.",
+          "Frosted bushes warm up so the sword can cut them."
+        ],
+        techLabel: "What the staff changes"
+      },
+      {
+        title: "Build levels around the staff",
+        text: [
+          "There are three levels and a boss arena. In each level, Fern explores, fights slimes and bats with the sword, and uses the staff to open a path to the portal.",
+          "In early playtests the staff didn’t click for players until level 3, so level 1 now starts with Fern behind a snow pile that has to be melted. Nobody can leave the first room without learning the mechanic."
+        ],
+        images: [
+          { file: "wildwood-2.png", caption: "Level 1: a hint banner teaches the staff, and the only way forward is melting the snow." }
+        ]
+      },
+      {
+        title: "Make the world answer back",
+        text: [
+          "Collision is read straight from the tilemap, so when the staff changes a tile, the world’s collision changes with it. Each tile has flags for solid, ice and seasonal."
+        ],
+        tech: [
+          "Mode 0 with three tile backgrounds: the level map, menus and hint banners, and a weather layer that scrolls faster than the map for parallax.",
+          "A camera follows Fern. Level 3 is a 512x512 map spread across four screenblocks.",
+          "Sprites for Fern, slimes, bats, the boss, his ice shards, portals and pickups, with 3–4 frame animations, drawn into a shadow copy of OAM that DMA copies in during VBlank.",
+          "Palette tricks: shimmering water, Fern flashing red when hit, and a cave color scheme made from the same tileset.",
+          "Alpha blending on the staff’s target box, and a mosaic transition with brightness fades between levels.",
+          "Dark cave lighting: a window whose edges HBlank DMA rewrites on every scanline, so it draws a circle.",
+          "Looping music on DirectSound A and sound effects on DirectSound B, managed by a VBlank interrupt.",
+          "Six states: start, instructions, game, pause, win and lose."
+        ],
+        techLabel: "Under the hood"
+      },
+      {
+        title: "Fix the puzzles that trapped players",
+        text: [
+          "My first ice puzzles had only one solution, and a wrong slide could leave a player stuck. I rebuilt them with walkable shores and many solutions, so a mistake costs time instead of the run.",
+          "Players were also lost at the start, so I added a how-to screen before the first game and hint banners that explain each new mechanic as it appears."
+        ],
+        images: [
+          { file: "wildwood-3.png", caption: "An ice puzzle: rocks stop Fern’s slide and grass shores ring the ice, so a wrong slide never strands the player." }
+        ]
+      },
+      {
+        title: "Tune the boss",
+        text: [
+          "The Hollow King’s ice shield blocks the sword until the staff melts it, so the fight tests the same skill as the levels.",
+          "He was too hard at first, so I made the sword reach longer. Then players could pin him in a corner, so he now blinks away after each hit. I also fixed bugs where he could get trapped in melted water or stuck in a pillar."
+        ],
+        images: [
+          { file: "wildwood-4.png", caption: "The boss arena: melt the Hollow King’s ice shield with the staff, then strike before he blinks away. The circle of light is drawn with HBlank DMA." }
+        ]
+      }
+    ],
+    next: []
+  },
+  {
     id: "escape-the-house",
     oldIds: ["stealth-horror"],
     featured: true,
@@ -193,7 +357,7 @@ const PROJECTS = [
   },
   {
     id: "reef-rescue",
-    featured: true,
+    featured: false,
     pixelArt: true,
     category: "Game Design",
     title: "Reef Rescue",
@@ -249,7 +413,7 @@ const PROJECTS = [
   },
   {
     id: "doom-bullethell",
-    featured: true,
+    featured: false,
     category: "Game Design",
     title: "“DOOM” BulletHell",
     tagline: "A 2D bullet-hell shooter in Python and Pygame with a DOOM-inspired look.",
